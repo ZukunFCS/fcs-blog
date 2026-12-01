@@ -1,0 +1,10 @@
+{
+  "name": "fcs-blog",
+  "main": "blog-proxy.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "blog.zukun-lab.dev/*", "zone_name": "zukun-lab.dev" }
+  ]
+}
