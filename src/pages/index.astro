@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BlogLayout from '../layouts/BlogLayout.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id));
+const formatDate = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<BlogLayout description="Updates from the FCS team.">
+  <h1>FCS Blog</h1>
+  {posts.length ? (
+    <ul>
+      {posts.map(({ id, data }) => (
+        <li>
+          <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate.format(data.date)}</time>
+          <h2><a href={`/posts/${id}/`}>{data.title}</a></h2>
+          <p class="summary">{data.summary}</p>
+        </li>
+      ))}
+    </ul>
+  ) : <p>No posts yet.</p>}
+</BlogLayout>
+
+<style>
+  ul { list-style: none; padding: 0; }
+  li { padding-block: 1.25rem; border-bottom: 1px solid #b9ceca; }
+  h2 { margin-block: .3rem; }
+  p { margin-block: .4rem 0; }
+</style>

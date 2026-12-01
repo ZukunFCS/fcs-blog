@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: CollectionEntry<'posts'> };
+const { title, date, summary } = post.data;
+const { Content } = await render(post);
+const displayDate = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+---
+<BlogLayout title={title} description={summary}>
+  <article>
+    <h1>{title}</h1>
+    <time datetime={date.toISOString().slice(0, 10)}>{displayDate}</time>
+    <div class="post-body"><Content /></div>
+  </article>
+</BlogLayout>
